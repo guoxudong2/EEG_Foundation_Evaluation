@@ -1,0 +1,68 @@
+data:
+  shift_dir: ../datasets/downstream/CHB_MIT_Scalp_EEG/processed_data_remove_edf_shift
+  #interpolation_len: 500
+  interpolation_len: 1000
+  val_ratio: 0.1
+  batch: 64
+
+train:
+  gpu: 0
+  epochs: 100
+  lr: 0.0005
+  val_ratio: 0.1
+  patience: 10
+  t_max: 30
+  seed: 42
+
+  pid: [ chb01, chb04, chb05, chb06, chb07, chb08,
+         chb09, chb10, chb11, chb13, chb14, chb15,
+         chb17, chb18, chb19, chb20, chb22 ]
+
+model:
+  neurogpt:
+
+    pretrained_model: ../checkpoint/pytorch_model.bin
+    training_style: CSM_causal
+    architecture:   GPT
+    use_encoder:    true
+    embedding_dim:  1024
+    num_hidden_layers: 6
+    num_attention_heads: 16
+    n_positions: 512
+    dropout: 0.1
+    intermediate_dim_factor: 4
+    hidden_activation: gelu_new
+    # ---------- Encoder 相关 ----------
+    chunk_len: 500
+    num_chunks: 2
+    filter_time_length: 25
+    pool_time_length: 75
+    stride_avg_pool: 15
+    n_filters_time: 40
+    num_encoder_layers: 6
+    ft_only_encoder: false
+    # ---------- 下游解码 ----------
+    num_decoding_classes: 4
+    # ---------- 线性头 ----------
+    num_hidden_layers_embedding_model:   1
+    num_hidden_layers_unembedding_model: 1
+    # ---------- 冻结开关 ----------
+    freeze_embedder:  false
+    freeze_decoder:   false
+    freeze_decoder_without_pooler_heads: false
+    freeze_encoder:   false
+    freeze_unembedder: false
+
+search:                      # Optuna 搜索空间
+  #embed_dim:  [512, 1024, 2048]
+  embed_dim:  [512]
+  #n_layer:    [4, 6, 8, 10]
+  n_layer:    [2]
+  #n_head:     [8, 16, 32]
+  n_head:     [8]
+  #lr_low:     1e-5
+  #lr_high:    2e-3
+  lr_low: 1e-4
+  lr_high: 2e-2
+  dropout_low:  0.0
+  dropout_high: 0.3

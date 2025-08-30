@@ -1,0 +1,15 @@
+train:
+  pid: [ chb01, chb04, chb05, chb06, chb07, chb08,
+         chb09, chb10, chb11, chb13, chb14, chb15,
+         chb17, chb18, chb19, chb20, chb22 ]
+  lr: 0.0005
+  epochs: 100
+  gpu: 0
+  fold_idx: 0
+  val_ratio: 0.1
+  seed: 42
+  pretrain_ckpt: "../checkpoint/eegpt_mcae_58chs_4s_large4E.ckpt"
+data:
+  interpolation_len: 512
+  batch: 64
+  shift_dir: "../datasets/downstream/CHB_MIT_Scalp_EEG/processed_data_remove_edf_shift"
