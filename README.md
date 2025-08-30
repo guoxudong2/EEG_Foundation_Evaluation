@@ -1,4 +1,4 @@
-# EEGPT: Pretrained Transformer for Universal and Reliable Representation of EEG Signals
+# EEG_FOUNDATION_EVALUATION
 
 This repository is the implementation of EEG foundation models evaluation on seizure prediction task.
 ![image](figures/architecture.png)
