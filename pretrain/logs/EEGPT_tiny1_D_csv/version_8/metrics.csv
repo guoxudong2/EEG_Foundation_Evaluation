@@ -1,4 +1,0 @@
-lr-AdamW/pg2,lr-AdamW/pg3,valid_loss2,lr-AdamW/pg6,lr-AdamW/pg5,valid_loss1,valid_loss,step,epoch,lr-AdamW/pg4,lr-AdamW/pg1,grad_stats.first_layer,grad_stats.max,train_loss,train_loss2,grad_stats.last_layer,train_loss1,grad_stats.min
-0.00025,0.00025,,0.00025,0.00025,,,0,,0.00025,0.00025,,,,,,,
-,,0.6547676920890808,,,0.0003255902847740799,0.6550934910774231,1074,0,,,,,,,,,
-,,,,,,,1074,0,,,0.0006951667601242661,0.004029702860862017,0.6692390441894531,0.6425764560699463,0.001165751600638032,0.026663396507501602,3.467482019914314e-05

@@ -1,3 +1,0 @@
-lr-AdamW/pg2,lr-AdamW/pg4,lr-AdamW/pg5,epoch,lr-AdamW/pg1,valid_loss2,lr-AdamW/pg3,step,valid_loss1,lr-AdamW/pg6,valid_loss
-0.00025,0.00025,0.00025,,0.00025,,0.00025,0,,0.00025,
-,,,0,,0.654767632484436,,1074,0.0003255626652389765,,0.6550934314727783
